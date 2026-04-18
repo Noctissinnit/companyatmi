@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Category;
 
 class DashboardController extends Controller
 {
@@ -28,6 +29,8 @@ class DashboardController extends Controller
         if (auth()->check() && auth()->user()->role === 'admin') {
             return redirect()->route('dashboard');
         }
-        return view('home');
+        
+        $categories = Category::where('is_active', true)->get();
+        return view('home_new', ['categories' => $categories]);
     }
 }

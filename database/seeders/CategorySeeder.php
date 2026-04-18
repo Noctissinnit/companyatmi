@@ -44,6 +44,11 @@ class CategorySeeder extends Seeder
                 'description' => 'Rack Compartment, Rack Pallet, Mobile Rack untuk solusi warehouse optimal',
                 'is_active' => true,
             ],
+            [
+                'name' => 'Public Area',
+                'description' => 'Waiting Chair, Round Table, Locker dan furniture publik berkualitas tinggi',
+                'is_active' => true,
+            ],
         ];
 
         foreach ($categories as $category) {

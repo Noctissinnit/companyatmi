@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'ATMI') - Sistem Manajemen Admin</title>
+  <title>@yield('title', 'ATMI')</title>
   <link rel="icon" href="{{ asset('adminlte/img/logo1.png') }}" type="image/x-icon">
 
   <!-- Google Font: DM Sans -->
@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,16 +56,6 @@
       align-items: center;
       gap: 8px;
     }
-    .brand-icon-sm {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--ash-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .brand-icon-sm svg { display: block; }
     
     .navbar-logo {
       width: 80px;
@@ -125,23 +117,7 @@
       margin: 0.5rem 0;
     }
 
-    /* ── Footer ── */
-    footer {
-      background: var(--ash-dark);
-      padding: 28px 0;
-      margin-top: auto;
-    }
-    footer p {
-      font-size: 13px;
-      color: rgba(200, 216, 236, 0.65);
-      margin: 0;
-      text-align: center;
-    }
-    footer .heart { color: #7A9BBF; }
-
     @yield('extra_css');
-
-
   </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -155,7 +131,11 @@
   </main>
 
   {{-- Include Footer --}}
-  @include('layouts.footer')
+  @hasSection('footer')
+    @yield('footer')
+  @else
+    @include('layouts.footer')
+  @endif
 
   {{-- Scripts --}}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
